@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ydms/ydms.vcxproj" Id="53384082-5d52-4e72-ad8a-6aeeb5ab6ef7" />
+</Solution>
