@@ -22,11 +22,15 @@
     <ClCompile Include="fileIO.c" />
     <ClCompile Include="listSort.c" />
     <ClCompile Include="main.c" />
+    <ClCompile Include="run.c" />
+    <ClCompile Include="sortByDate.c" />
     <ClCompile Include="supporting.c" />
     <ClCompile Include="userInterface.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="run.h" />
     <ClInclude Include="supporting.h" />
+    <ClInclude Include="userInterface.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

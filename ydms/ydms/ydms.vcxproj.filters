@@ -30,9 +30,21 @@
     <ClCompile Include="userInterface.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="sortByDate.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="run.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="supporting.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="run.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="userInterface.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
