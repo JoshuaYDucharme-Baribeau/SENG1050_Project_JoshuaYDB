@@ -36,6 +36,9 @@
     <ClCompile Include="run.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="taskInput.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="supporting.h">
@@ -45,6 +48,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="userInterface.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="taskInput.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
