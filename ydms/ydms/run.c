@@ -1,18 +1,23 @@
 
 #include <stdio.h>
-#include <stdbool.h>
 
 
 #include "run.h"
 #include "userInterface.h"
+#include "supporting.h"
 
 //runs the main application
 
 int runApp(char *filePath)
 {
-	bool running = true; //main app's loop flag
+	//app control
+	bool appRunning = true; //main app's loop flag
 	char input[32];
 	int choice = 0;
+
+	//list control
+	Task* head = NULL;
+	Task* tail = NULL;
 	
 	//if there is a nonnull filepath argument
 	if (filePath != NULL)
@@ -29,9 +34,10 @@ int runApp(char *filePath)
 	}
 
 	//proceed with the rest of the app loop
-	while (running)
+	while (appRunning)
 	{
 
+		//menu control logic
 		displayMainMenu();
 
 		fgets(input, sizeof(input), stdin);
@@ -47,40 +53,63 @@ int runApp(char *filePath)
 		}
 
 
+		//switch case
+	
 		switch (choice)
 		{
+			//Create a new list
 			case 1:
 				//foo
-				printf("chose %d", choice);
+				printf("Chose %d", choice);
 				break;
+			
+			//Open Existing list from file
 			case 2:
 				//foo
-				printf("chose %d", choice);
+				printf("Chose %d", choice);
 				break;
+
+			//View list
 			case 3:
 				//foo
-				printf("chose %d", choice);
+				printf("Chose %d", choice);
 				break;
+
+			//Sort list
+				//shows the listSort menu (see listSort.c)
 			case 4:
 				//foo
-				printf("chose %d", choice);
+				printf("Chose %d", choice);
 				break;
+
+			//Create a task
 			case 5:
 				//foo
-				printf("chose %d", choice);
+				printf("Chose %d", choice);
 				break;
+
+			//delete a task
 			case 6:
 				//foo
-				printf("chose %d", choice);
+				printf("Chose %d", choice);
 				break;
+
+			//save list to file
+			case 7:
+				//foo
+				printf("Chose %d", choice);
+				break;
+
+			//exit application
+			// !! should prompt the user to save or save automatically if possible
 			case 9:
 				//foo
-				printf("chose %d, exiting", choice);
+				printf("Chose %d, exiting", choice);
 				
 				//free any dynamically allocated memory
 
 				printf("\nMemory freed.");
-				running = false; //switch the flag
+				appRunning = false; //switch the flag
 				break;
 			default:
 				//invalid
