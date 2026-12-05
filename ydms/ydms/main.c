@@ -1,34 +1,58 @@
+
+#include <stdio.h>
+
+#include "run.h"
+
 //main entry for the program
 
 
-
-//handle argument for existing list
-
-//handle no argument (should just show the menu, allows the user to create a list)
-
-
-//menu control logic
-
-//switch case
+int main(int argc, char *argv[])
+{
 	
-	//Create a new list
+	if (argc == 1)
+	{
+		//handle no argument (should just show the menu, allows the user to create a list)
+		//handle no existing list
+		runApp(NULL);
+	}
+	//if there is an extra argument
+	else if (argc == 2)
+	{
+		//handle argument for existing list
+		runApp(argv[1]);
+	}
+	else
+	{
+		//more than 3 arguments
+		printf("Incorrect use of program. Use \"ydbms.exe\" to start the program without a list.");
+	}
 
-	//Open Existing list from file
 
-	//View list
 
-	//Sort list
-		//shows the listSort menu (see listSort.c)
+	//menu control logic
 
-	//Create a task
+	//switch case
+	
+		//Create a new list
 
-	//save list to file
+		//Open Existing list from file
 
-	//save list (existing file specified)
+		//View list
 
-	//delete a task
+		//Sort list
+			//shows the listSort menu (see listSort.c)
 
-	//
+		//Create a task
 
-	//exit application
-	// !! should prompt the user to save or save automatically if possible
+		//save list to file
+
+		//save list (existing file specified)
+
+		//delete a task
+
+		//
+
+		//exit application
+		// !! should prompt the user to save or save automatically if possible
+
+}
