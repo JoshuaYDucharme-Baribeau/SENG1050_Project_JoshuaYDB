@@ -1,5 +1,6 @@
 
 #include <stdio.h>
+#include <stdbool.h>
 
 
 #include "run.h"
@@ -14,7 +15,7 @@ int runApp(char *filePath)
 	bool appRunning = true; //main app's loop flag
 	char input[32];
 	int choice = 0;
-
+	
 	//list control
 	Task* head = NULL;
 	Task* tail = NULL;
