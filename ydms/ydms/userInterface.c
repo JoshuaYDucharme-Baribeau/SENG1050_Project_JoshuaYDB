@@ -4,9 +4,6 @@
 
 #include "userInterface.h"
 
-
-
-
 //Function: Clear the screen
 
 //Function: Display main menu
@@ -31,6 +28,26 @@ void displayMainMenu()
 
 //function: Display the listSort menu
 
+//print a task
+void displayTask(Task* singleTask)
+{
+	printf("(%-3d) | %10s | %30s [%15s]", singleTask->Priority, transformDateToString(singleTask->DueDate), singleTask->Name, singleTask->Category);
+}
+
 //Display the list
 
+
+
+//helper functions
+
+//convert time_t struct to just a date in string format
+
+char* transformDateToString(time_t dateToFormat)
+{
+	char formattedDate[DATESTRINGLENGTH];
+	
+	strftime(formattedDate, sizeof(formattedDate), "%Y-%m-%d", dateToFormat);
+
+	return formattedDate;
+}
 
