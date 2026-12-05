@@ -10,3 +10,7 @@
 
 //open a file and load the list
 
+//need a function to scrub any delimiters from the data for a csv
+//	"  - can be escaped by doubling ""
+//	, - any piece of data with a comma can be enclosed with quotes
+//	\n and \r - anything piece of data that includes these should be enclosed in quotes

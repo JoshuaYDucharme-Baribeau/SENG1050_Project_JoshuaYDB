@@ -3,6 +3,12 @@
 
 #include <time.h>
 
+
+#define NAMELENGTH 31
+#define CATEGORYLENGTH 16
+#define DATESTRINGLENGTH 11
+
+
 typedef struct Task {
 	//task information
 	int Priority;
@@ -14,4 +20,6 @@ typedef struct Task {
 	struct Task* Next;
 	struct Task* Previous;
 }Task;
+
+
 
