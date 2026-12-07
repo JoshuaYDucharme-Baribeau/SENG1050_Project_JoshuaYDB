@@ -17,7 +17,7 @@
 
 
 //createTask
-void CreateTaskNode(Task* head, Task* tail)
+void CreateTaskNode(TaskList* list)
 {
 	bool validTaskData = true;
 
@@ -36,7 +36,7 @@ void CreateTaskNode(Task* head, Task* tail)
 		getTaskPriority(&taskPriority);
 
 	//if all input is valid,
-	if (validTaskData)
+	if (validTaskData && list != NULL)
 	{
 		//allocate memory for the task
 		Task* newTask = (Task*)malloc(sizeof(Task));
@@ -53,7 +53,7 @@ void CreateTaskNode(Task* head, Task* tail)
 		newTask->Priority = taskPriority;
 
 		//insert at the tail and sort later
-		InsertAtTail(head, tail, newTask);
+		InsertAtTail(list, newTask);
 
 		//sort list
 
@@ -82,32 +82,32 @@ void CreateTaskNode(Task* head, Task* tail)
  *
  *	RETURNS		: NOTHING
  */
-void InsertAtTail(Task* head, Task* tail, Task* newTask)
+void InsertAtTail(TaskList* list, Task* newTask)
 {
-	//go to tail
-	Task* current = tail;
+	if (list == NULL || newTask == NULL)
+	{
+		return;
+	}
 
-	//if no tasks in list
-	if (head == NULL && tail == NULL)
+	newTask->Next = NULL;
+
+	//if no tasks are in the list
+	if (list->Head == NULL)
 	{
 		//new task becomes the head and tail
-		head = newTask;
-		tail = newTask;
-
-		//update the new node's next and prev pointers to NULL since there are no other nodes
 		newTask->Previous = NULL;
-		newTask->Next = NULL;
+		list->Head = newTask;
+		list->Tail = newTask;
 	}
 	else
 	{
 		//update the current node's next pointer to point to the new node
-		current->Next = newTask;
+		list->Tail->Next = newTask;
 		// set the new node's previous pointer to the current node and next pointer to NULL since it is the end of the list
-		newTask->Previous = current;
-		newTask->Next = NULL;
+		newTask->Previous = list->Tail;
 
 		//update the list's tail pointer to point to the new node
-		tail = newTask;
+		list->Tail = newTask;
 	}
 	return;
 }
@@ -126,15 +126,20 @@ void InsertAtTail(Task* head, Task* tail, Task* newTask)
 *
 * Returns: void
 */
-void FreeAllTasks(Task* head, Task* tail)
+void FreeAllTasks(TaskList* list)
 {
-	Task* current = head;
+	if (list == NULL)
+	{
+		return;
+	}
+
+	Task* current = list->Head;
 	while (current != NULL) {
 		Task* nextNode = current->Next;
 		free(current);
 		current = nextNode;
 	}
-	head = NULL;
-	tail = NULL;
+	list->Head = NULL;
+	list->Tail = NULL;
 }
 

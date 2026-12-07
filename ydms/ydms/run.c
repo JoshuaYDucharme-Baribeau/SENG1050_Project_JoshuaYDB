@@ -17,8 +17,7 @@ int runApp(char *filePath)
 	int choice = 0;
 	
 	//list control
-	Task* head = NULL;
-	Task* tail = NULL;
+	TaskList list = { NULL, NULL };
 	
 	//if there is a nonnull filepath argument
 	if (filePath != NULL)
@@ -86,7 +85,7 @@ int runApp(char *filePath)
 			//Create a task
 			case 5:
 				//foo
-				CreateTaskNode(head, tail);
+				CreateTaskNode(&list);
 				break;
 
 			//delete a task
@@ -108,7 +107,7 @@ int runApp(char *filePath)
 				printf("Chose %d, exiting", choice);
 				
 				//free any dynamically allocated memory
-				FreeAllTasks(head, tail);
+				FreeAllTasks(&list);
 
 				printf("\nMemory freed.");
 				appRunning = false; //switch the flag

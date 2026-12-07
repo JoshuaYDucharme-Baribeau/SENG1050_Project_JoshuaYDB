@@ -22,8 +22,14 @@ typedef struct Task {
 }Task;
 
 
-void CreateTaskNode(Task* head, Task* tail);
+typedef struct TaskList {
+	Task* Head;
+	Task* Tail;
+}TaskList;
 
-void InsertAtTail(Task* head, Task* tail, Task* newTask);
 
-void FreeAllTasks(Task* head, Task* tail);
+void CreateTaskNode(TaskList* list);
+
+void InsertAtTail(TaskList* list, Task* newTask);
+
+void FreeAllTasks(TaskList* list);
