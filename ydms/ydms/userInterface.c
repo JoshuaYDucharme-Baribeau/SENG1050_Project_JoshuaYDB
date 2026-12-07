@@ -1,7 +1,7 @@
 
 
 
-
+#include <stdio.h>
 #include "userInterface.h"
 
 //Function: Clear the screen
@@ -18,6 +18,7 @@ void displayMainMenu()
 		"4. \n"
 		"5. \n"
 		"6. \n"
+		"7. \n"
 		"\nEnter your choice: "
 	);
 

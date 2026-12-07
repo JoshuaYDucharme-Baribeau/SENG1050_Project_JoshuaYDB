@@ -11,3 +11,5 @@ void displayMainMenu();
 
 
 void displayTask(Task* singleTask);
+
+char* transformDateToString(time_t dateToFormat);

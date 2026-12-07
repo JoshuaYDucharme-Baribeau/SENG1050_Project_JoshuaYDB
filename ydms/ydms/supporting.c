@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 
 #include "supporting.h"
@@ -24,30 +25,25 @@ void CreateTaskNode(Task* head, Task* tail)
 	char taskCategory[CATEGORYLENGTH];
 	time_t taskDueDate;
 	
-	//allocate memory for the task
-	Task* newTask = (Task*)malloc(sizeof(Task));
-	if (newTask == NULL)
-	{
-		printf("\n\nMemory allocation failed :( Emergency exit!");
-		printf("Error code: %d\n", errno);
-		exit(EXIT_FAILURE);
-	}
 
-	//get input for name
-	validTaskData = getTaskName(taskName);
-
-	//get input for due date
-	validTaskData = getTaskDueDate(&taskDueDate);
-	
-	//get input for category -?optional?
-	validTaskData = getTaskCategory(taskCategory);
-	
-	//get input for priority
-	validTaskData = getTaskPriority(&taskPriority);
+	//get input for name, due date, category, priority and only valid if all return a success
+	validTaskData = 
+		getTaskName(taskName, sizeof(taskName)) &&
+		getTaskDueDate(&taskDueDate) &&
+		getTaskCategory(taskCategory, sizeof(taskCategory)) &&
+		getTaskPriority(&taskPriority);
 
 	//if all input is valid,
 	if (validTaskData)
 	{
+		//allocate memory for the task
+		Task* newTask = (Task*)malloc(sizeof(Task));
+		if (newTask == NULL)
+		{
+			printf("\n\nMemory allocation failed, exiting!");
+			printf("Error code: %d\n", errno);
+			exit(EXIT_FAILURE);
+		}
 		//actually assign the data to the task
 		
 
