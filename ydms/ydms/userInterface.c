@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include "userInterface.h"
+#include "supporting.h"
 
 //Function: Clear the screen
 
@@ -14,7 +15,7 @@ void displayMainMenu()
 		"\n\nYDbMS - Main Menu:\n"
 		"1. \n"
 		"2. \n"
-		"3. \n"
+		"3. View tasks by Priority\n"
 		"4. \n"
 		"5. Create a Task\n"
 		"6. \n"
@@ -35,9 +36,21 @@ void displayTask(Task* singleTask)
 	printf("\n(%-3d) | %-10s | %-30s | [%-15s]", singleTask->Priority, transformDateToString(singleTask->DueDate), singleTask->Name, singleTask->Category);
 }
 
-//Display the list
+//Display the list by Priority
 
+void ViewByPriority(TaskList* list)
+{
+	Task* current = list->Head;
+	printf("\nPending Tasks:\n==============================\n");
+	while (current != NULL)
+	{
+		displayTask(current);
+		current = current->Next;
+	}
+	printf("\n\n==============================\n\n");
 
+	return;
+}
 
 //helper functions
 

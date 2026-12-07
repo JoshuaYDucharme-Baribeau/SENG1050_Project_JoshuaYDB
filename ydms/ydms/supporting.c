@@ -7,7 +7,7 @@
 #include "supporting.h"
 #include "taskInput.h"
 #include "userInterface.h"
-
+#include "listSort.h"
 
 
 //parse the date input
@@ -56,6 +56,7 @@ void CreateTaskNode(TaskList* list)
 		InsertAtTail(list, newTask);
 
 		//sort list
+		sortPriority(list);
 
 		//print successful message
 		printf("Your task was saved as follows:\n");

@@ -53,5 +53,8 @@
     <ClInclude Include="taskInput.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="listSort.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

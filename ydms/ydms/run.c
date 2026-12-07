@@ -73,6 +73,7 @@ int runApp(char *filePath)
 			case 3:
 				//foo
 				printf("Chose %d", choice);
+				ViewByPriority(&list);
 				break;
 
 			//Sort list
