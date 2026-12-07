@@ -12,8 +12,8 @@
 typedef struct Task {
 	//task information
 	int Priority;
-	char* Name;
-	char* Category;
+	char Name[NAMELENGTH];
+	char Category[CATEGORYLENGTH];
 	time_t DueDate;
 
 	//node information
@@ -22,4 +22,8 @@ typedef struct Task {
 }Task;
 
 
+void CreateTaskNode(Task* head, Task* tail);
 
+void InsertAtTail(Task* head, Task* tail, Task* newTask);
+
+void FreeAllTasks(Task* head, Task* tail);

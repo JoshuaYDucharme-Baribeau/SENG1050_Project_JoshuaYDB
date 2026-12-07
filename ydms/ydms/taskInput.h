@@ -19,7 +19,14 @@ bool getTaskCategory(char* taskCategory, size_t buffer_size);
 //get input for priority
 bool getTaskPriority(int* taskPriority);
 
+
+
+void consumeRemainingBuffer(const char* input);
+
+
 bool isStringOnlyWhitespace(const char* stringToCheck);
+
+
 
 
 void scrubValidInput(char* stringToScrub);

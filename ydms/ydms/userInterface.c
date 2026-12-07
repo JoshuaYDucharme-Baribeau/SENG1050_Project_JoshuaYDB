@@ -16,7 +16,7 @@ void displayMainMenu()
 		"2. \n"
 		"3. \n"
 		"4. \n"
-		"5. \n"
+		"5. Create a Task\n"
 		"6. \n"
 		"7. \n"
 		"\nEnter your choice: "
@@ -32,7 +32,7 @@ void displayMainMenu()
 //print a task
 void displayTask(Task* singleTask)
 {
-	printf("(%-3d) | %10s | %30s [%15s]", singleTask->Priority, transformDateToString(singleTask->DueDate), singleTask->Name, singleTask->Category);
+	printf("\n(%-3d) | %-10s | %-30s | [%-15s]", singleTask->Priority, transformDateToString(singleTask->DueDate), singleTask->Name, singleTask->Category);
 }
 
 //Display the list
@@ -42,12 +42,27 @@ void displayTask(Task* singleTask)
 //helper functions
 
 //convert time_t struct to just a date in string format
-
 char* transformDateToString(time_t dateToFormat)
 {
-	char formattedDate[DATESTRINGLENGTH];
+	static char formattedDate[DATESTRINGLENGTH];
+
+	//convert to tm to access strftime
+	struct tm* dateAs_tm = localtime(&dateToFormat);
 	
-	strftime(formattedDate, sizeof(formattedDate), "%Y-%m-%d", dateToFormat);
+	if (dateAs_tm == NULL)
+	{
+		//conversion failed, clear the data
+		formattedDate[0] = '\0';
+		return formattedDate;
+
+	}
+
+	//create the string
+	if (strftime(formattedDate, sizeof(formattedDate), "%Y-%m-%d", dateAs_tm) == 0)
+	{
+		//conversion failed, clear the data
+		formattedDate[0] = '\0';
+	}
 
 	return formattedDate;
 }

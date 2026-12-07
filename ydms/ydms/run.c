@@ -86,7 +86,7 @@ int runApp(char *filePath)
 			//Create a task
 			case 5:
 				//foo
-				printf("Chose %d", choice);
+				CreateTaskNode(head, tail);
 				break;
 
 			//delete a task
@@ -108,6 +108,7 @@ int runApp(char *filePath)
 				printf("Chose %d, exiting", choice);
 				
 				//free any dynamically allocated memory
+				FreeAllTasks(head, tail);
 
 				printf("\nMemory freed.");
 				appRunning = false; //switch the flag

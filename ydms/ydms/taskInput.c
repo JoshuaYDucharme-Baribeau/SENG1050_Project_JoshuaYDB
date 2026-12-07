@@ -4,6 +4,7 @@
 #include <time.h>
 #include <stdio.h>
 #include <ctype.h>
+#include <string.h>
 
 #include "taskInput.h"
 #include "supporting.h"
@@ -46,6 +47,10 @@ bool getTaskName(char* taskName, size_t buffer_size)
 			dataValidated = false;
 			continue;
 		}
+
+		//consume remaining buffer if any
+		consumeRemainingBuffer(input);
+
 		//if only whitespace
 		if (isStringOnlyWhitespace(input))
 		{
@@ -99,6 +104,10 @@ bool getTaskDueDate(time_t* taskDueDate)
 			dataValidated = false;
 			continue;
 		}
+
+		//consume remaining buffer if any
+		consumeRemainingBuffer(input);
+
 		
 		if (isStringOnlyWhitespace(input))
 		{
@@ -173,9 +182,19 @@ bool getTaskCategory(char* taskCategory, size_t buffer_size)
 		printf("\nPlease enter the category of the task (%d characters max): ", CATEGORYLENGTH);
 
 
-		fgets(input, sizeof(input), stdin);
-		//if null or whitespace
-		if (!input || isStringOnlyWhitespace(input))
+		//try to get the input, failure needs to return due to error
+		if (fgets(input, sizeof(input), stdin) == NULL)
+		{
+			demandInput = false;
+			dataValidated = false;
+			continue;
+		}
+
+		//consume remaining buffer if any
+		consumeRemainingBuffer(input);
+
+		//if whitespace
+		if (isStringOnlyWhitespace(input))
 		{
 			//input empty
 			printf("\nThe category may not be blank or empty.\n");
@@ -234,6 +253,9 @@ bool getTaskPriority(int* taskPriority)
 			continue;
 		}
 
+		//consume remaining buffer if any
+		consumeRemainingBuffer(input);
+
 		//if the integer is not within range, loop
 		if (priority < 1 || priority > 100)
 		{
@@ -253,6 +275,17 @@ bool getTaskPriority(int* taskPriority)
 
 
 //helper functions
+
+void consumeRemainingBuffer(const char* input)
+{
+	//search for newline
+	if (strchr(input, '\n') == NULL)
+	{
+		//consume remaining buffer if any
+		int c;
+		while ((c = getchar()) != '\n' && c != EOF) {}
+	}
+}
 
 //check if a string is all whitespace
 bool isStringOnlyWhitespace (const char* stringToCheck)
