@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
+#include <stdlib.h>
 
 #include "supporting.h"
 #include "userInterface.h"
@@ -78,4 +79,108 @@ bool saveList(TaskList* list, char* filePath)
 	return true;
 }
 
-//	
+//load list from file
+
+bool loadList(TaskList* list, char* filePath)
+{
+	if (list == NULL || filePath == NULL)
+	{
+		return false;
+	}
+
+	//open file in read mode
+	FILE* file = fopen(filePath, "r");
+	if (file == NULL)
+	{
+		return false;
+	}
+	//create a list to load the file's data into
+	TaskList loadedList = { NULL, NULL };
+	//have an array for each line
+	char line[128];
+
+	//until the end of the file
+	while (fgets(line, sizeof(line), file) != NULL)
+	{
+		int priority;
+		int year;
+		int month;
+		int day;
+		char name[NAMELENGTH];
+		char category[CATEGORYLENGTH];
+
+		//parse: priority, 30chars until the a comma (name), 15 chars until a comma (category), 4 significant ints (Year), dash, 2 significant ints (Month), dash, 2 significant ints (day)
+		int dataPieces = sscanf_s(
+			line,
+			"%d,%30[^,],%15[^,],%4d-%2d-%2d",
+			&priority,
+			name, (unsigned)sizeof(name),
+			category, (unsigned)sizeof(category),
+			&year,
+			&month,
+			&day);
+
+		//make sure each line read parsed six pieces of data and the priority is valid
+		if (dataPieces != 6 || priority < 1 || priority > 100)
+		{
+			//if not, close and free what has been loaded
+			fclose(file);
+			FreeAllTasks(&loadedList);
+			return false;
+		}
+
+
+		//assign the parsed date data to a tm struct
+
+		struct tm calendarDate = { 0 };
+		calendarDate.tm_year = year - 1900;
+		calendarDate.tm_mon = month - 1;
+		calendarDate.tm_mday = day;
+		calendarDate.tm_hour = 12; //assume 12th hour
+		calendarDate.tm_isdst = -1; //dst set to auto
+
+		//convert the tm struct to a time_t and make sure they line up
+		time_t dueDate = mktime(&calendarDate);
+		if (dueDate == (time_t)-1 ||
+			calendarDate.tm_year != year - 1900 ||
+			calendarDate.tm_mon != month - 1 ||
+			calendarDate.tm_mday != day)
+		{
+			//if it failed, close and free what's loaded
+			fclose(file);
+			FreeAllTasks(&loadedList);
+			return false;
+		}
+
+		//the data is valid by this point, allocate and asssign to a task
+		Task* newTask = malloc(sizeof(Task));
+		if (newTask == NULL)
+		{
+			fclose(file);
+			FreeAllTasks(&loadedList);
+			return false;
+		}
+
+		//insert the parsed data into the new task
+		newTask->Priority = priority;
+		strcpy_s(newTask->Name, sizeof(newTask->Name), name);
+		strcpy_s(newTask->Category, sizeof(newTask->Category), category);
+		newTask->DueDate = dueDate;
+
+		//insert the task in the list
+		InsertAtTail(&loadedList, newTask);
+	}
+
+	//close the file, but return if it fails
+	if (ferror(file) || fclose(file) != 0)
+	{
+		FreeAllTasks(&loadedList);
+		return false;
+	}
+
+	//free whatever was in the list and store the newly loaded list
+	FreeAllTasks(list);
+	*list = loadedList;
+	return true;
+
+}

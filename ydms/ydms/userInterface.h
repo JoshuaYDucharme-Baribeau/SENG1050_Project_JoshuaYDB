@@ -12,7 +12,7 @@ void displayMainMenu();
 
 void displayTask(Task* singleTask);
 
-void ViewByPriority(TaskList* list);
+void viewList(TaskList* list);
 
 char* transformDateToString(time_t dateToFormat);
 

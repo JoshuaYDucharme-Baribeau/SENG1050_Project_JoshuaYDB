@@ -15,11 +15,12 @@ void displayMainMenu()
 		"\n\nYDbMS - Main Menu:\n"
 		"1. \n"
 		"2. \n"
-		"3. View tasks by Priority\n"
-		"4. \n"
+		"3. View tasks\n"
+		"4. Sort the list by priority\n"
 		"5. Create a Task\n"
 		"6. \n"
 		"7. \n"
+		"9. Exit application"
 		"\nEnter your choice: "
 	);
 
@@ -38,7 +39,7 @@ void displayTask(Task* singleTask)
 
 //Display the list by Priority
 
-void ViewByPriority(TaskList* list)
+void viewList(TaskList* list)
 {
 	Task* current = list->Head;
 	printf("\nPending Tasks:\n==============================\n");

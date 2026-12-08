@@ -26,7 +26,7 @@ int main(int argc, char *argv[])
 	else
 	{
 		//more than 3 arguments
-		printf("Incorrect use of program. Use \"ydbms.exe\" to start the program without a list.");
+		printf("Incorrect use of program. Use \"ydbms.exe\" to start the program without an existing list.");
 	}
 
 }

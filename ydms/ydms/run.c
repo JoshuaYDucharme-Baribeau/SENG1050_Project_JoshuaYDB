@@ -8,6 +8,7 @@
 #include "userInterface.h"
 #include "supporting.h"
 #include "fileIO.h"
+#include "listSort.h"
 
 //runs the main application
 
@@ -24,7 +25,7 @@ int runApp(char *filePath)
 	//if there is a nonnull filepath argument
 	if (filePath != NULL)
 	{
-		if (initializeExistingList(filePath))
+		if (loadList(&list, filePath))
 		{
 			printf("\nThe specified list at '%s' has been loaded successfully.", filePath);
 		}
@@ -74,15 +75,12 @@ int runApp(char *filePath)
 			//View list
 			case 3:
 				//foo
-				printf("Chose %d", choice);
-				ViewByPriority(&list);
+				viewList(&list);
 				break;
 
 			//Sort list
-				//shows the listSort menu (see listSort.c)
 			case 4:
-				//foo
-				printf("Chose %d", choice);
+				sortPriority(&list);
 				break;
 
 			//Create a task
@@ -129,18 +127,4 @@ int runApp(char *filePath)
 
 
 	return 0;
-}
-
-
-bool initializeExistingList(char* filePath)
-{
-	bool result = false;
-	
-	//check if the path exists and or is accessible (return false result if unsuccessful)
-		//printf("\nNB: The file could not be found. An empty list has been initialized.");
-
-	//attempt to load from said path 
-		//printf("\nNB: The file could not be found. An empty list has been initialized.");
-
-	return result;
 }
