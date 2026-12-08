@@ -1,11 +1,13 @@
 
 #include <stdio.h>
 #include <stdbool.h>
+#include <string.h>
 
 
 #include "run.h"
 #include "userInterface.h"
 #include "supporting.h"
+#include "fileIO.h"
 
 //runs the main application
 
@@ -16,7 +18,7 @@ int runApp(char *filePath)
 	char input[32];
 	int choice = 0;
 	
-	//list control
+	//list initialized as empty
 	TaskList list = { NULL, NULL };
 	
 	//if there is a nonnull filepath argument
@@ -87,6 +89,7 @@ int runApp(char *filePath)
 			case 5:
 				//foo
 				CreateTaskNode(&list);
+				saveList(&list, filePath);
 				break;
 
 			//delete a task

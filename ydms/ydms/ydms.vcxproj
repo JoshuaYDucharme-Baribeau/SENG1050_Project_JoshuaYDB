@@ -29,6 +29,7 @@
     <ClCompile Include="userInterface.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="fileIO.h" />
     <ClInclude Include="listSort.h" />
     <ClInclude Include="run.h" />
     <ClInclude Include="supporting.h" />

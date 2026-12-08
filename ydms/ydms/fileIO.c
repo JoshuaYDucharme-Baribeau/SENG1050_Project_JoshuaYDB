@@ -1,3 +1,13 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdbool.h>
+
+#include "supporting.h"
+#include "userInterface.h"
+#include "fileIO.h"
+
+
+
 //file IO functions
 
 
@@ -14,3 +24,58 @@
 //	"  - can be escaped by doubling ""
 //	, - any piece of data with a comma can be enclosed with quotes
 //	\n and \r - anything piece of data that includes these should be enclosed in quotes
+
+
+
+//save the list to a csv file, assumes it is sorted by priority
+
+bool saveList(TaskList* list, char* filePath)
+{
+	if (list == NULL || filePath == NULL)
+	{
+		return false;
+	}
+
+	//overwrite the file
+	FILE* file = fopen(filePath, "w");
+	if (file == NULL)
+	{
+		return false;
+	}
+
+
+	Task* current = list->Head;
+
+	while (current != NULL)
+	{
+		
+		//turn the task data into a delimited string and append to the file
+		if (
+			fprintf(file, "%d,%s,%s,%s\n",
+				current->Priority,
+				current->Name,
+				current->Category,
+				transformDateToString(current->DueDate))
+			< 0
+			)//if the writing fails
+		{
+			fclose(file);
+			return false;
+		}
+
+
+		//move along
+		current = current->Next;
+	}
+
+	//no need for column headers since we are saving and opening files we made 
+	//(Priority, Name, Category, Due Date)
+
+	if (fclose(file) != 0)
+	{
+		return false;
+	}
+	return true;
+}
+
+//	
