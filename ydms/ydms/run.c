@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
-#include <ctype.h>
 
 
 #include "run.h"
@@ -35,11 +34,10 @@ int runApp(char *filePath)
 				validatedFilePath = true;
 				printf("\nThe specified list at '%s' has been loaded successfully.", currentFilePath);
 			}
-		}
+			}
 		else
 		{
-			//move error print to the initialize function for specific error message and remove this else block
-			printf("\nNB: The file could not be loaded. An empty list has been initialized.");
+			printf("\nNB: The file could not be loaded. An empty list has been initialized.\n");
 		}
 	}
 
@@ -50,14 +48,22 @@ int runApp(char *filePath)
 		//menu control logic
 		displayMainMenu();
 
-		fgets(input, sizeof(input), stdin);
+		if (fgets(input, sizeof(input), stdin) == NULL)
+		{
+			printf("\nError reading input.\n");
+			break;
+		}
 
 		if (sscanf_s(input, "%d", &choice) != 1)
 		{
 			printf("\nInvalid input. Please enter a number from the listed menu.\n");
-			//clear buffer
-			int c;
-			while((c = getchar()) != '\n' && c != EOF){}
+
+			//clear bufffer if it has overflown
+			if (strchr(input, '\n') == NULL)
+			{
+				int c;
+				while ((c = getchar()) != '\n' && c != EOF) {}
+			}
 
 			continue;
 		}
@@ -88,16 +94,21 @@ int runApp(char *filePath)
 						break;
 					}
 
-					if (loadList(&list, newPath) &&
-						strcpy_s(currentFilePath, sizeof(currentFilePath), newPath) == 0)
+					if (loadList(&list, newPath))
 					{
-						validatedFilePath = true;
-						printf("\nThe specified list at '%s' has been loaded successfully.", currentFilePath);
+						if (strcpy_s(currentFilePath, sizeof(currentFilePath), newPath) == 0)
+						{
+							validatedFilePath = true;
+							printf("\nThe specified list at '%s' has been loaded successfully.", currentFilePath);
+						}
+						else
+						{
+							printf("\nThe list loaded, but its file path could not be stored.\n");
+						}
 					}
 					else
 					{
-						//move error print to the initialize function for specific error message and remove this else block
-						printf("\nNB: The file could not be loaded. An empty list has been initialized.");
+						printf("\nNB: The file could not be loaded. The current list was unchanged.\n");
 					}
 				}
 				break;
@@ -115,8 +126,7 @@ int runApp(char *filePath)
 
 			//Create a task
 			case 4:
-				CreateTaskNode(&list);
-				if (validatedFilePath)
+				if (CreateTaskNode(&list) && validatedFilePath)
 				{
 					if (!saveList(&list, currentFilePath))
 					{
@@ -127,7 +137,13 @@ int runApp(char *filePath)
 
 			//delete a task
 			case 5:
-				deleteTask(&list);
+				if (deleteTask(&list) && validatedFilePath)
+				{
+					if (!saveList(&list, currentFilePath))
+					{
+						printf("\nThe task was deleted, but the list could not be autosaved.\n");
+					}
+				}
 				break;
 
 			//save list to file
@@ -156,9 +172,12 @@ int runApp(char *filePath)
 						if (strcpy_s(currentFilePath, sizeof(currentFilePath), newPath) == 0)
 						{
 							validatedFilePath = true;
+							printf("\nThe task list was saved successfully to '%s'.\n", currentFilePath);
 						}
-
-						printf("\nThe task list was saved successfully to '%s'.\n", currentFilePath);
+						else
+						{
+							printf("\nThe task list was saved, but its file path could not be stored.\n");
+						}
 					}
 					else
 					{

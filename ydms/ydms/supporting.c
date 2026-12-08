@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
+#include <errno.h>
 
 
 #include "supporting.h"
@@ -17,7 +18,7 @@
 
 
 //createTask
-void CreateTaskNode(TaskList* list)
+bool CreateTaskNode(TaskList* list)
 {
 	bool validTaskData = true;
 
@@ -61,13 +62,14 @@ void CreateTaskNode(TaskList* list)
 		//print successful message
 		printf("Your task was saved as follows:\n");
 		displayTask(newTask, -1);
+		return true;
 	}
 	else
 	{
 		printf("Sorry, there was an error creating the task with the provided data.");
 	}
 
-	return;
+	return false;
 }
 
 
@@ -145,12 +147,12 @@ void FreeAllTasks(TaskList* list)
 }
 
 
-void deleteTask(TaskList* list)
+bool deleteTask(TaskList* list)
 {
 	if (list == NULL || list->Head == NULL)
 	{
 		printf("\nThere are no tasks to delete.\n");
-		return;
+		return false;
 	}
 
 	//Display the tasks before asking which position to delete.
@@ -165,7 +167,7 @@ void deleteTask(TaskList* list)
 		position < 1)
 	{
 		printf("\nInvalid task number.\n");
-		return;
+		return false;
 	}
 
 	//walk through the list until the current position reaches the task to delete
@@ -181,7 +183,7 @@ void deleteTask(TaskList* list)
 	if (taskToDelete == NULL)
 	{
 		printf("\nNo task exists at position %d.\n", position);
-		return;
+		return false;
 	}
 
 	//if the task to delete isn't the head
@@ -210,5 +212,5 @@ void deleteTask(TaskList* list)
 	//free/delete the doomed task!
 	free(taskToDelete);
 	printf("\nTask %d was deleted successfully.\n", position);
-
+	return true;
 }

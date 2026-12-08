@@ -49,8 +49,9 @@ void viewList(TaskList* list)
 {
 	Task* current = list->Head;
 	int position = 1;
-	printf("\nPending Tasks:\n==============================\n");
-	printf(" #  | Pri | Due Date   | Name                           | Category        |\n");
+	printf("\nPending Tasks:\n"
+		   "==============================================================================\n");
+	printf("#    |  Pri  | Due Date   | Name                           | Category        |\n");
 
 	while (current != NULL)
 	{
@@ -58,7 +59,7 @@ void viewList(TaskList* list)
 		current = current->Next;
 		position += 1;
 	}
-	printf("\n\n==============================\n\n");
+	printf("\n\n==============================================================================\n\n");
 
 	return;
 }

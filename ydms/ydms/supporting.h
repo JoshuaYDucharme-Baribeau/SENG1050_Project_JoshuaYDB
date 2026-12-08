@@ -1,6 +1,7 @@
 #pragma once
 
 
+#include <stdbool.h>
 #include <time.h>
 
 
@@ -28,10 +29,10 @@ typedef struct TaskList {
 }TaskList;
 
 
-void CreateTaskNode(TaskList* list);
+bool CreateTaskNode(TaskList* list);
 
 void InsertAtTail(TaskList* list, Task* newTask);
 
 void FreeAllTasks(TaskList* list);
 
-void deleteTask(TaskList* list);
+bool deleteTask(TaskList* list);

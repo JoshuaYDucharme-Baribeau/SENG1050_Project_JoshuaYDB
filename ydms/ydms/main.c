@@ -1,11 +1,10 @@
 
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "run.h"
 
 //main entry for the program
-
-#include <stdio.h>
 
 
 int main(int argc, char *argv[])
@@ -25,8 +24,7 @@ int main(int argc, char *argv[])
 	}
 	else
 	{
-		//more than 3 arguments
-		printf("Incorrect use of program. Use \"ydbms.exe\" to start the program without an existing list.");
+		fprintf(stderr, "Incorrect use of program. Use \"ydbms.exe\" to start the program without an existing list.\n");
+		return EXIT_FAILURE;
 	}
-
 }
