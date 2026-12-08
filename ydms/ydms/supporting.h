@@ -33,3 +33,5 @@ void CreateTaskNode(TaskList* list);
 void InsertAtTail(TaskList* list, Task* newTask);
 
 void FreeAllTasks(TaskList* list);
+
+void deleteTask(TaskList* list);

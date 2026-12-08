@@ -31,9 +31,16 @@ void displayMainMenu()
 //function: Display the listSort menu
 
 //print a task
-void displayTask(Task* singleTask)
+void displayTask(Task* singleTask, int position)
 {
-	printf("\n(%-3d) | %-10s | %-30s | [%-15s]", singleTask->Priority, transformDateToString(singleTask->DueDate), singleTask->Name, singleTask->Category);
+	if (position > 0)
+	{
+		printf("\n#%-3d | (%-3d) | %-10s | %-30s | [%-15s]", position, singleTask->Priority, transformDateToString(singleTask->DueDate), singleTask->Name, singleTask->Category);
+	}
+	else
+	{
+		printf("\n(%-3d) | %-10s | %-30s | [%-15s]", singleTask->Priority, transformDateToString(singleTask->DueDate), singleTask->Name, singleTask->Category);
+	}
 }
 
 //Display the list by Priority
@@ -41,11 +48,15 @@ void displayTask(Task* singleTask)
 void viewList(TaskList* list)
 {
 	Task* current = list->Head;
+	int position = 1;
 	printf("\nPending Tasks:\n==============================\n");
+	printf(" #  | Pri | Due Date   | Name                           | Category        |\n");
+
 	while (current != NULL)
 	{
-		displayTask(current);
+		displayTask(current, position);
 		current = current->Next;
+		position += 1;
 	}
 	printf("\n\n==============================\n\n");
 

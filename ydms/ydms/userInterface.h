@@ -10,7 +10,7 @@
 void displayMainMenu();
 
 
-void displayTask(Task* singleTask);
+void displayTask(Task* singleTask, int position);
 
 void viewList(TaskList* list);
 

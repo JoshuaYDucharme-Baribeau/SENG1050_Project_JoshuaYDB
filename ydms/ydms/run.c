@@ -72,7 +72,7 @@ int runApp(char *filePath)
 				{
 					char newPath[260];
 
-					printf("Enter the full path of the file you wish to load a list from: ");
+					printf("\nEnter the full path of the file you wish to load a list from: ");
 					if (fgets(newPath, sizeof(newPath), stdin) == NULL)
 					{
 						printf("\nCould not read the file path.\n");
@@ -127,8 +127,7 @@ int runApp(char *filePath)
 
 			//delete a task
 			case 5:
-				//foo
-				printf("Chose %d", choice);
+				deleteTask(&list);
 				break;
 
 			//save list to file
@@ -136,7 +135,7 @@ int runApp(char *filePath)
 				{
 					char newPath[260];
 
-					printf("Enter the full path of the file you wish to save the list to: ");
+					printf("\nEnter the full path of the file you wish to save the list to: ");
 					if (fgets(newPath, sizeof(newPath), stdin) == NULL)
 					{
 						printf("\nCould not read the file path.\n");

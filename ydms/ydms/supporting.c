@@ -60,7 +60,7 @@ void CreateTaskNode(TaskList* list)
 
 		//print successful message
 		printf("Your task was saved as follows:\n");
-		displayTask(newTask);
+		displayTask(newTask, -1);
 	}
 	else
 	{
@@ -144,3 +144,71 @@ void FreeAllTasks(TaskList* list)
 	list->Tail = NULL;
 }
 
+
+void deleteTask(TaskList* list)
+{
+	if (list == NULL || list->Head == NULL)
+	{
+		printf("\nThere are no tasks to delete.\n");
+		return;
+	}
+
+	//Display the tasks before asking which position to delete.
+	viewList(list);
+
+	char input[16];
+	int position;
+
+	printf("Enter the task number to delete: ");
+	if (fgets(input, sizeof(input), stdin) == NULL ||
+		sscanf_s(input, "%d", &position) != 1 ||
+		position < 1)
+	{
+		printf("\nInvalid task number.\n");
+		return;
+	}
+
+	//walk through the list until the current position reaches the task to delete
+	Task* taskToDelete = list->Head;
+	int currentPosition = 1;
+
+	while (taskToDelete != NULL && currentPosition < position)
+	{
+		taskToDelete = taskToDelete->Next;
+		currentPosition++;
+	}
+
+	if (taskToDelete == NULL)
+	{
+		printf("\nNo task exists at position %d.\n", position);
+		return;
+	}
+
+	//if the task to delete isn't the head
+	if (taskToDelete->Previous != NULL)
+	{
+		//update the doomed task's Previous Task's Next pointer to point to the doomed task's next task
+		taskToDelete->Previous->Next = taskToDelete->Next;
+	}
+	else
+	{
+		//otherwise update the head of the list to be the next task
+		list->Head = taskToDelete->Next;
+	}
+
+	//if the doomed task is the tail
+	if (taskToDelete->Next != NULL)
+	{
+		//update the doomed task's Next Task's Previous pointer to point to the doomed task's previous task
+		taskToDelete->Next->Previous = taskToDelete->Previous;
+	}
+	else
+	{
+		//otherwise update the tail of the list to be the dommed task's previous task
+		list->Tail = taskToDelete->Previous;
+	}
+	//free/delete the doomed task!
+	free(taskToDelete);
+	printf("\nTask %d was deleted successfully.\n", position);
+
+}
