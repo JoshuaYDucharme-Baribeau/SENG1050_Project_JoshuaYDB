@@ -13,14 +13,13 @@ void displayMainMenu()
 	printf
 	(
 		"\n\nYDbMS - Main Menu:\n"
-		"1. \n"
-		"2. \n"
-		"3. View tasks\n"
-		"4. Sort the list by priority\n"
-		"5. Create a Task\n"
-		"6. \n"
-		"7. \n"
-		"9. Exit application"
+		"1. Open Existing List\n"
+		"2. View tasks\n"
+		"3. Sort the list by priority\n"
+		"4. Create a Task\n"
+		"5. Delete a Task\n"
+		"6. Save list to new file\n"
+		"9. Exit application\n"
 		"\nEnter your choice: "
 	);
 

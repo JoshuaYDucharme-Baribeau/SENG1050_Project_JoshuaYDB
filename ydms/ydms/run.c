@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <string.h>
+#include <ctype.h>
 
 
 #include "run.h"
@@ -21,13 +22,19 @@ int runApp(char *filePath)
 	
 	//list initialized as empty
 	TaskList list = { NULL, NULL };
+	char currentFilePath[260] = "";
+	bool validatedFilePath = false;
 	
 	//if there is a nonnull filepath argument
 	if (filePath != NULL)
 	{
 		if (loadList(&list, filePath))
 		{
-			printf("\nThe specified list at '%s' has been loaded successfully.", filePath);
+			if (strcpy_s(currentFilePath, sizeof(currentFilePath), filePath) == 0)
+			{
+				validatedFilePath = true;
+				printf("\nThe specified list at '%s' has been loaded successfully.", currentFilePath);
+			}
 		}
 		else
 		{
@@ -60,50 +67,109 @@ int runApp(char *filePath)
 	
 		switch (choice)
 		{
-			//Create a new list
-			case 1:
-				//foo
-				printf("Chose %d", choice);
-				break;
-			
 			//Open Existing list from file
-			case 2:
-				//foo
-				printf("Chose %d", choice);
+			case 1:
+				{
+					char newPath[260];
+
+					printf("Enter the full path of the file you wish to load a list from: ");
+					if (fgets(newPath, sizeof(newPath), stdin) == NULL)
+					{
+						printf("\nCould not read the file path.\n");
+						break;
+					}
+
+					//remove trailing newlines or line carriages and replace with a terminator
+					newPath[strcspn(newPath, "\r\n")] = '\0';
+
+					if (newPath[0] == '\0')
+					{
+						printf("\nThe file path cannot be empty.\n");
+						break;
+					}
+
+					if (loadList(&list, newPath) &&
+						strcpy_s(currentFilePath, sizeof(currentFilePath), newPath) == 0)
+					{
+						validatedFilePath = true;
+						printf("\nThe specified list at '%s' has been loaded successfully.", currentFilePath);
+					}
+					else
+					{
+						//move error print to the initialize function for specific error message and remove this else block
+						printf("\nNB: The file could not be loaded. An empty list has been initialized.");
+					}
+				}
 				break;
 
 			//View list
-			case 3:
+			case 2:
 				//foo
 				viewList(&list);
 				break;
 
 			//Sort list
-			case 4:
+			case 3:
 				sortPriority(&list);
 				break;
 
 			//Create a task
-			case 5:
-				//foo
+			case 4:
 				CreateTaskNode(&list);
-				saveList(&list, filePath);
+				if (validatedFilePath)
+				{
+					if (!saveList(&list, currentFilePath))
+					{
+						printf("\nThe task was created, but the list could not be autosaved.\n");
+					}
+				}
 				break;
 
 			//delete a task
-			case 6:
+			case 5:
 				//foo
 				printf("Chose %d", choice);
 				break;
 
 			//save list to file
-			case 7:
-				//foo
-				printf("Chose %d", choice);
+			case 6:
+				{
+					char newPath[260];
+
+					printf("Enter the full path of the file you wish to save the list to: ");
+					if (fgets(newPath, sizeof(newPath), stdin) == NULL)
+					{
+						printf("\nCould not read the file path.\n");
+						break;
+					}
+
+					//remove trailing newlines or line carriages and replace with a terminator
+					newPath[strcspn(newPath, "\r\n")] = '\0';
+
+					if (newPath[0] == '\0')
+					{
+						printf("\nThe file path cannot be empty.\n");
+						break;
+					}
+
+					if (saveList(&list, newPath))
+					{
+						if (strcpy_s(currentFilePath, sizeof(currentFilePath), newPath) == 0)
+						{
+							validatedFilePath = true;
+						}
+
+						printf("\nThe task list was saved successfully to '%s'.\n", currentFilePath);
+					}
+					else
+					{
+						printf("\nThe task list could not be saved to '%s'.\n", newPath);
+					}
+				}
 				break;
 
 			//exit application
-			// !! should prompt the user to save or save automatically if possible
+			//
 			case 9:
 				//foo
 				printf("Chose %d, exiting", choice);
@@ -121,10 +187,6 @@ int runApp(char *filePath)
 
 
 	}
-
-
-
-
 
 	return 0;
 }
